@@ -435,7 +435,11 @@ func TestRingQueue_G4_ConcurrentEnqueueAndSnapshot(t *testing.T) {
 	producerDone := make(chan struct{})
 	go func() {
 		defer close(producerDone)
-		<-start
+		select {
+		case <-start:
+		case <-ctx.Done(): // early test exit: deferred cancel() releases the producer
+			return
+		}
 		for i := range enqueues {
 			q.ForceEnqueue(i) //nolint:errcheck
 		}
