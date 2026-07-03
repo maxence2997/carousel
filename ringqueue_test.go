@@ -2,6 +2,7 @@ package carousel_test
 
 import (
 	"context"
+	"runtime"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -414,6 +415,11 @@ func TestRingQueue_G4_ConcurrentEnqueueAndSnapshot(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
+	// Gate the producer until the sampler has taken its first snapshot. Without
+	// this, the producer can finish all enqueues before the first Snapshot call,
+	// leaving the sampler with nothing to observe (the flake behind Issue #12).
+	start := make(chan struct{})
+
 	// Consumer keeps the buffer flowing so ForceEnqueue evictions stay rare.
 	consumeDone := make(chan struct{})
 	go func() {
@@ -425,30 +431,35 @@ func TestRingQueue_G4_ConcurrentEnqueueAndSnapshot(t *testing.T) {
 		}
 	}()
 
-	// Producer enqueues a monotonically increasing sequence.
+	// Producer enqueues a monotonically increasing sequence once released.
 	producerDone := make(chan struct{})
 	go func() {
 		defer close(producerDone)
+		<-start
 		for i := range enqueues {
 			q.ForceEnqueue(i) //nolint:errcheck
 		}
 	}()
 
-	samples := 0
+	barrierReleased := false
 	for {
+		snap := q.Snapshot()
+		for i := 1; i < len(snap); i++ {
+			require.Less(t, snap[i-1], snap[i],
+				"snapshot must preserve monotonic FIFO order")
+		}
+		if !barrierReleased {
+			close(start) // first snapshot taken; release the producer
+			barrierReleased = true
+		}
+
 		select {
 		case <-producerDone:
 			cancel()
 			<-consumeDone
-			assert.Greater(t, samples, 0, "sampler should have observed at least one snapshot")
 			return
 		default:
-			snap := q.Snapshot()
-			for i := 1; i < len(snap); i++ {
-				require.Less(t, snap[i-1], snap[i],
-					"snapshot must preserve monotonic FIFO order")
-			}
-			samples++
+			runtime.Gosched() // yield so producer and consumer interleave with sampling
 		}
 	}
 }
