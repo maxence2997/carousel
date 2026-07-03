@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1778512445603,
+  "lastUpdate": 1783097137107,
   "repoUrl": "https://github.com/maxence2997/carousel",
   "entries": {
     "Benchmark": [
@@ -1992,6 +1992,270 @@ window.BENCHMARK_DATA = {
             "value": 1,
             "unit": "allocs/op",
             "extra": "3726386 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "72722415+maxence2997@users.noreply.github.com",
+            "name": "Maxence Yang",
+            "username": "maxence2997"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fa7105ae58425e502c05ddcdc481e496aab7458e",
+          "message": "Merge pull request #13 from maxence2997/bugfix/snapshot-sampler-liveness\n\ntest: harden G4 snapshot sampler against flake",
+          "timestamp": "2026-07-04T00:44:22+08:00",
+          "tree_id": "5c0ae5d28af065b95d64fd5848a6ebd1797e4d89",
+          "url": "https://github.com/maxence2997/carousel/commit/fa7105ae58425e502c05ddcdc481e496aab7458e"
+        },
+        "date": 1783097136632,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkRingBuffer_Push",
+            "value": 2.982,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Push - ns/op",
+            "value": 2.982,
+            "unit": "ns/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Push - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Push - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_ForcePush",
+            "value": 3.774,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "965536794 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_ForcePush - ns/op",
+            "value": 3.774,
+            "unit": "ns/op",
+            "extra": "965536794 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_ForcePush - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "965536794 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_ForcePush - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "965536794 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Pop",
+            "value": 3.116,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Pop - ns/op",
+            "value": 3.116,
+            "unit": "ns/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Pop - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Pop - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Drain",
+            "value": 2725,
+            "unit": "ns/op\t    6528 B/op\t       1 allocs/op",
+            "extra": "1336590 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Drain - ns/op",
+            "value": 2725,
+            "unit": "ns/op",
+            "extra": "1336590 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Drain - B/op",
+            "value": 6528,
+            "unit": "B/op",
+            "extra": "1336590 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Drain - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "1336590 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Snapshot",
+            "value": 940.9,
+            "unit": "ns/op\t    6528 B/op\t       1 allocs/op",
+            "extra": "3906208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Snapshot - ns/op",
+            "value": 940.9,
+            "unit": "ns/op",
+            "extra": "3906208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Snapshot - B/op",
+            "value": 6528,
+            "unit": "B/op",
+            "extra": "3906208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Snapshot - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "3906208 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Snapshot_Wrap",
+            "value": 944.9,
+            "unit": "ns/op\t    6528 B/op\t       1 allocs/op",
+            "extra": "3842588 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Snapshot_Wrap - ns/op",
+            "value": 944.9,
+            "unit": "ns/op",
+            "extra": "3842588 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Snapshot_Wrap - B/op",
+            "value": 6528,
+            "unit": "B/op",
+            "extra": "3842588 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingBuffer_Snapshot_Wrap - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "3842588 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_ForceEnqueue",
+            "value": 11.99,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "297840092 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_ForceEnqueue - ns/op",
+            "value": 11.99,
+            "unit": "ns/op",
+            "extra": "297840092 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_ForceEnqueue - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "297840092 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_ForceEnqueue - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "297840092 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_ProducerConsumer",
+            "value": 17.87,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "203779615 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_ProducerConsumer - ns/op",
+            "value": 17.87,
+            "unit": "ns/op",
+            "extra": "203779615 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_ProducerConsumer - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "203779615 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_ProducerConsumer - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "203779615 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_Parallel",
+            "value": 32.23,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "100000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_Parallel - ns/op",
+            "value": 32.23,
+            "unit": "ns/op",
+            "extra": "100000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_Parallel - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "100000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_Parallel - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "100000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_Snapshot",
+            "value": 950.1,
+            "unit": "ns/op\t    6528 B/op\t       1 allocs/op",
+            "extra": "3856438 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_Snapshot - ns/op",
+            "value": 950.1,
+            "unit": "ns/op",
+            "extra": "3856438 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_Snapshot - B/op",
+            "value": 6528,
+            "unit": "B/op",
+            "extra": "3856438 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkRingQueue_Snapshot - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "3856438 times\n4 procs"
           }
         ]
       }
